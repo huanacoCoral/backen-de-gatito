@@ -71,13 +71,13 @@ export class AuthService {
             });
 
             // Registrar rol inicial
-            /*  await this.prismaService.rolTrayecto.create({ //creamos tryectoria del rol
+              await this.prismaService.rolTrayecto.create({ //creamos tryectoria del rol
               data: {
                   fecha: new Date(),
-                  id_rol: rolVoluntario!.id_rol,
+                  id_rol: 1,
                   d_voluntario: id_voluntario,
               },
-              });*/
+              });
 
             const { password: _, ...userWithoutPassword } = usuario; //averiguar que hace:mantiene la informacion de la creacion sin el password ++++lo extrae y lo descarta
             const payload = { ...userWithoutPassword }
