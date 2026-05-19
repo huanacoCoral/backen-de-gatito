@@ -18,6 +18,14 @@ async function bootstrap() {
   forbidNonWhitelisted: true,
   transform: true,
 }));*/
+
+
+
+// cambio para subir o funcione en lines 
+app.enableCors({
+    origin: true,
+    credentials: true,
+  });
 }
 bootstrap();
 
