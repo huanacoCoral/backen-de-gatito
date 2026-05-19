@@ -14,20 +14,20 @@ export class PersonalController {
     listar() {
       return this.personalService.listarVoluntarios();
   }
-   @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL', 'LOGISTICA','OPERACIONES', 'JEFE_GUARDIA','COMANDANTE')
+  // @UseGuards(AuthGuard, RolesGuard)
+    //  @Roles('PERSONAL', 'LOGISTICA','OPERACIONES', 'JEFE_GUARDIA','COMANDANTE')
   @Get('listar')
     listarPersonal() {
       return this.personalService.listarPersonal();
   }
-  @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL','COMANDANTE')
+  //@UseGuards(AuthGuard, RolesGuard)
+    //  @Roles('PERSONAL','COMANDANTE')
   @Get('listar_de_baja')
     listarPersonalDeBaja() {
       return this.personalService.listarPersonalDeBaja();
   }
-  @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL')
+  //@UseGuards(AuthGuard, RolesGuard)
+    //  @Roles('PERSONAL')
   @Post()
   crear(@Body() dto: CreateVoluntarioDto) {
     console.log("crear personal");
@@ -36,26 +36,26 @@ export class PersonalController {
   }
 
   
-@UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL')
+//@UseGuards(AuthGuard, RolesGuard)
+  //    @Roles('PERSONAL')
   @Post("actualizar")
   actualizarVoluntario(@Body() dto: ActualizaVoluntarioDto){
     return this.personalService.actualizarVoluntario(dto);
   }
-  @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL')
+  //@UseGuards(AuthGuard, RolesGuard)
+     // @Roles('PERSONAL')
   @Post("eliminar")
   eliminar(@Body() dto: ActualizaVoluntarioDto){
     return this.personalService.eliminar(dto);
   }
-  @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL')
+  //@UseGuards(AuthGuard, RolesGuard)
+     // @Roles('PERSONAL')
   @Post("activar")
   activar(@Body() dto: ActualizaVoluntarioDto){
     return this.personalService.activar(dto);
   }
-  @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL','OPERACIONES')
+  //@UseGuards(AuthGuard, RolesGuard)
+    //  @Roles('PERSONAL','OPERACIONES')
   @Get("listar_rol")
   listarRol(){
     return this.personalService.listarRol();
