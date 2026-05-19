@@ -74,7 +74,7 @@ export class AuthService {
               await this.prismaService.rolTrayecto.create({ //creamos tryectoria del rol
               data: {
                   fecha: new Date(),
-                  id_rol: 1,
+                  id_rol: rolVoluntario!.id_rol,
                   d_voluntario: id_voluntario,
               },
               });
