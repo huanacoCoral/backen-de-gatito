@@ -60,8 +60,8 @@ export class PersonalController {
   listarRol(){
     return this.personalService.listarRol();
   }
-  @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL','OPERACIONES')
+  //@UseGuards(AuthGuard, RolesGuard)
+  //    @Roles('PERSONAL','OPERACIONES')
    @Get('listar_cargo')
   listarCargo(){
     return this.personalService.listarCargo();
