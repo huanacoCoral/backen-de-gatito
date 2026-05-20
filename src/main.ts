@@ -8,7 +8,7 @@ async function bootstrap() {
 
 
    // esto es para local host 
- /* app.enableCors({
+ /*app.enableCors({
     origin: 'http://localhost:4200',
     methods: 'GET,POST,PUT,DELETE,PATCH',
     credentials: true,
@@ -18,7 +18,7 @@ async function bootstrap() {
   /// para tenerloe en linea 
     app.enableCors({
     origin: [
-      'https://gatito2.vercel.app'
+      'https://bsbbumsa.vercel.app'
     ],
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
