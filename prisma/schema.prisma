@@ -52,6 +52,10 @@ model Voluntario {
   id_modificacion    Int?
 
   observaciones      String?
+  profesion          String?
+  idiomas            String?
+  anio_aspirantado   String?
+  anio_ascenso       String?
   // Relaciones con otras tablas
   usuario                      Usuario?                      // 1:1 (puede existir Usuario)
   emergencias                  Emergencia[]                  // 1:N
@@ -66,6 +70,8 @@ model Voluntario {
   turnosTrayecto               TurnoTrayecto[]
   cargosTrayecto               CargoTrayecto[]
   rolesTrayecto                RolTrayecto[]
+  bitacorasPersonal            BitacoraPersonal[]
+  bitacorasEmergencia          BitacoraEmergencia[]
 }
 
 // -------------------------
@@ -96,6 +102,7 @@ model Emergencia {
   productos        registroProducto[]
   informes         informeEmergencia[]
   recepciones      Vol_recepcion_emer[]
+  bitacorasEmergencia BitacoraEmergencia[]
 }
 
 model TipoEmergencia {
@@ -150,6 +157,7 @@ model Vehiculo {
   mantenimientos       Mantenimiento[]
   emergencias          Vehi_participo_emer[]
   maquinistasCondujo   Maqui_condujo_vehi[]
+  bitacorasVehiculo    BitacoraVehiculo[]
 
   id_ingresoInformeVehiculo Int @unique
  ingreso ingresoInformeVehiculo @relation(fields: [id_ingresoInformeVehiculo], references: [id_ingresoInformeVehiculo])
@@ -596,4 +604,51 @@ model RolTrayecto {
 
   rol        Rol        @relation(fields: [id_rol], references: [id_rol])
   voluntario Voluntario @relation(fields: [d_voluntario], references: [id_voluntario])
+}
+
+model BitacoraPersonal {
+  id_bitacora_personal  Int       @id @default(autoincrement())
+  hora_ingreso_personal DateTime?
+  hora_salida_personal  DateTime?
+  id_rol                Int
+  d_voluntario          Int
+
+  fecha_creacion        DateTime  @default(now())
+  fecha_modificacion    DateTime? @updatedAt
+  estado                String    @default("A")
+  id_modificacion       Int?
+
+  voluntario Voluntario @relation(fields: [d_voluntario], references: [id_voluntario])
+}
+
+model BitacoraEmergencia {
+  id_bitacora_emergencia Int       @id @default(autoincrement())
+  hora_ingreso_emergencia DateTime?
+  hora_salida_emergencia  DateTime?
+  id_rol                  Int
+  d_voluntario            Int
+  d_emergencia            Int
+
+  fecha_creacion          DateTime  @default(now())
+  fecha_modificacion      DateTime? @updatedAt
+  estado                  String    @default("A")
+  id_modificacion         Int?
+
+  voluntario Voluntario @relation(fields: [d_voluntario], references: [id_voluntario])
+  emergencia Emergencia @relation(fields: [d_emergencia], references: [id_emergencia])
+}
+
+model BitacoraVehiculo {
+  id_bitacora_vehiculo Int       @id @default(autoincrement())
+  hora_ingreso_vehiculo DateTime?
+  hora_salida_vehiculo  DateTime?
+  id_rol                Int
+  d_vehiculo            Int
+
+  fecha_creacion        DateTime  @default(now())
+  fecha_modificacion    DateTime? @updatedAt
+  estado                String    @default("A")
+  id_modificacion       Int?
+
+  vehiculo Vehiculo @relation(fields: [d_vehiculo], references: [id_vehiculo])
 }

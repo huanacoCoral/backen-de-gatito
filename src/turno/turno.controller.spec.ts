@@ -7,7 +7,9 @@ describe('TurnoController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [TurnoController],
-    }).compile();
+    })
+      .useMocker(() => ({}))
+      .compile();
 
     controller = module.get<TurnoController>(TurnoController);
   });
