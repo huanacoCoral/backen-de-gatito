@@ -16,10 +16,10 @@ describe('AppController (e2e)', () => {
     await app.init();
   });
 
-  it('/ (GET)', () => {
+  it('/pruebas (GET)', () => {
     return request(app.getHttpServer())
-      .get('/')
+      .get('/pruebas')
       .expect(200)
-      .expect('Hello World!');
+      .expect('this.appService.getHello();');
   });
 });

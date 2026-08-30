@@ -7,7 +7,9 @@ describe('AsignarVehiculoController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [AsignarVehiculoController],
-    }).compile();
+    })
+      .useMocker(() => ({}))
+      .compile();
 
     controller = module.get<AsignarVehiculoController>(AsignarVehiculoController);
   });

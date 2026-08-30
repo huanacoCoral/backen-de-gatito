@@ -7,7 +7,9 @@ describe('LogisticaController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [LogisticaController],
-    }).compile();
+    })
+      .useMocker(() => ({}))
+      .compile();
 
     controller = module.get<LogisticaController>(LogisticaController);
   });
