@@ -27,6 +27,7 @@ import { CargoModule } from './cargo/cargo.module';
 import { ProductoController } from './producto/producto.controller';
 import { ProductoService } from './producto/producto.service';
 import { ProductoModule } from './producto/producto.module';
+import { BitacorasModule } from './modules/bitacoras/bitacoras.module';
 
 @Module({
   imports: [
@@ -47,6 +48,7 @@ import { ProductoModule } from './producto/producto.module';
     TurnoModule,
     CargoModule,
     ProductoModule,
+    BitacorasModule,
   ],
   controllers: [AppController, ProductoController, LogisticaController],
   providers: [AppService, CargoService, ProductoService, LogisticaService],

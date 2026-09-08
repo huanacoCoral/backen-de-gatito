@@ -36,9 +36,7 @@ export class PersonalService {
   try {
     return await this.prisma.voluntario.findMany({
       where: {
-        estado: {
-          not: 'B', // Trae todos los que NO están en estado 'B' (Baja)
-        },
+        estado: 'A'
       },
       include: {
         // 1. Datos de cuenta
@@ -81,7 +79,9 @@ export class PersonalService {
   listarPersonalDeBaja() {
     return this.prisma.voluntario.findMany({
       where: {
-        estado: 'B',
+         estado: {
+        in: ['B', 'I'],
+      },
       },
     });
   }
@@ -101,8 +101,15 @@ crearVoluntario(dto: CreateVoluntarioDto) {
         sexo:                dto.sexo,
         direccion:           dto.direccion,
         correo_personal:     dto.correo_personal,
+
+        anio_ascenso:   dto.anio_ascenso,
+        anio_aspirantado: dto.anio_aspirantado,
+        idiomas:dto.idiomas,
+        profesion:dto.profesion,
+
         observaciones:       dto.observaciones,
-        id_modificacion: dto.id_modificacion
+
+        id_modificacion: dto.id_modificacion,
       },
   });
 }
@@ -126,6 +133,10 @@ crearVoluntario(dto: CreateVoluntarioDto) {
       sexo:                dto.datos.sexo,
       direccion:           dto.datos.direccion,
       correo_personal:     dto.datos.correo_personal,
+       anio_ascenso:   dto.datos.anio_ascenso,
+        anio_aspirantado: dto.datos.anio_aspirantado,
+        idiomas:dto.datos.idiomas,
+        profesion:dto.datos.profesion,
       observaciones:       dto.datos.observaciones,
       estado: dto.datos.estado,
       id_modificacion: dto.id_modificacion,
@@ -196,7 +207,41 @@ async activar( dto: any) {
     data: voluntarioActualizado
   };
 }
+//----------tendremos de baja, inactivo, eliminar 
 
+async inactivo ( dto: any) {
+    console.log("tenemos eliminar--", dto);  
+  const voluntarioActualizado = await this.prisma.voluntario.update({
+    where: { id_voluntario: dto.id_voluntario },
+    data: {
+      
+      estado: 'I',
+      id_modificacion: dto.id_modificacion,
+    },
+  });
+  return {
+    message: 'Voluntario inactivo correctamente',
+    status: 'success',
+    data: voluntarioActualizado
+  };
+}
+
+async delete ( dto: any) {
+    console.log("tenemos eliminar--", dto);  
+  const voluntarioActualizado = await this.prisma.voluntario.update({
+    where: { id_voluntario: dto.id_voluntario },
+    data: {
+      
+      estado: 'D',
+      id_modificacion: dto.id_modificacion,
+    },
+  });
+  return {
+    message: 'Voluntario inactivo correctamente',
+    status: 'success',
+    data: voluntarioActualizado
+  };
+}
 //Rol
 listarRol(){
   return this.prisma.rol.findMany(

@@ -16,7 +16,10 @@ export class CreateVoluntarioDto {
 
   //fecha_ingreso      DateTime  @default(now())
   //estado:              string;   @default("ACTIVO")
-
+  anio_ascenso:string;
+  anio_aspirantado:string;
+  idiomas:string;
+  profesion:string;
   observaciones:      string;
   
 }

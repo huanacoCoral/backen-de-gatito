@@ -14,30 +14,28 @@ export class PersonalController {
     listar() {
       return this.personalService.listarVoluntarios();
   }
-   @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL', 'LOGISTICA','OPERACIONES', 'JEFE_GUARDIA','COMANDANTE')
+    // @UseGuards(AuthGuard, RolesGuard)
+   //   @Roles('PERSONAL', 'LOGISTICA','OPERACIONES', 'JEFE_GUARDIA','COMANDANTE')
   @Get('listar')
     listarPersonal() {
       return this.personalService.listarPersonal();
   }
-  @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL','COMANDANTE')
+  //@UseGuards(AuthGuard, RolesGuard)
+  //    @Roles('PERSONAL','COMANDANTE')
   @Get('listar_de_baja')
     listarPersonalDeBaja() {
       return this.personalService.listarPersonalDeBaja();
   }
-  @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL')
+ // @UseGuards(AuthGuard, RolesGuard)
+   //   @Roles('PERSONAL')
   @Post()
   crear(@Body() dto: CreateVoluntarioDto) {
-    console.log("crear personal");
-    
-    return this.personalService.crearVoluntario(dto);
+     return this.personalService.crearVoluntario(dto);
   }
 
   
-@UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL')
+//@UseGuards(AuthGuard, RolesGuard)
+  //    @Roles('PERSONAL')
   @Post("actualizar")
   actualizarVoluntario(@Body() dto: ActualizaVoluntarioDto){
     return this.personalService.actualizarVoluntario(dto);
@@ -54,6 +52,15 @@ export class PersonalController {
   activar(@Body() dto: ActualizaVoluntarioDto){
     return this.personalService.activar(dto);
   }
+   @Post("eliminarLogico")
+  eliminarLogico(@Body() dto: ActualizaVoluntarioDto){
+    return this.personalService.delete(dto);
+  }
+   @Post("inactivar")
+  inactivar(@Body() dto: ActualizaVoluntarioDto){
+    return this.personalService.inactivo(dto);
+  }
+
   @UseGuards(AuthGuard, RolesGuard)
       @Roles('PERSONAL','OPERACIONES')
   @Get("listar_rol")
@@ -78,8 +85,8 @@ export class PersonalController {
   agregarCargo(@Body() dto: any){
     return this.personalService.agregarCargo(dto);
   }
-  @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL','OPERACIONES')
+  /*@UseGuards(AuthGuard, RolesGuard)
+      @Roles('PERSONAL','OPERACIONES')*/
   //turno 
   @Get('listar_turno')
   listarTurno(){
