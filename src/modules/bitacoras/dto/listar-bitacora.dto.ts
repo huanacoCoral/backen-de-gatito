@@ -3,7 +3,7 @@ export class ListarBitacoraPersonalDto{
 }
 export class ListarBitacoraEmergenciaDto{
     //id_emergencia:number;
-    id_voluntario:number;
+    d_voluntario:number;
 }
 export class ListarBitacoraVehiculoDto{
     id_vehiculo:number;

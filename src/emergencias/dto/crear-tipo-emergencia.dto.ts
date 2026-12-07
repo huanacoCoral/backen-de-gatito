@@ -4,4 +4,5 @@ export class CrearTipoEmergenciaDto {
   id_modificacion:number;
   estado?:string;
   id_tipoEmergencia?:number;
+  area_emergencia?:string;
 }

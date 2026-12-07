@@ -110,7 +110,7 @@ model TipoEmergencia {
   id_tipoEmergencia Int @id @default(autoincrement())
   nombre            String
   codigo            String
-
+  area String?
   fecha_creacion     DateTime @default(now())
   fecha_modificacion DateTime? @updatedAt
   estado             String   @default("A")

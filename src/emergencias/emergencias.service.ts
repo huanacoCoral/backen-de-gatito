@@ -27,60 +27,7 @@ export class EmergenciasService {
     });
   }
 
-  /* funciona pero debe mostrar solo lo que tienen estadoA
-  listar() {
-      return this.prisma.emergencia.findMany({
-    include: {
-      gravedad: true,
-      voluntario: true,
-      // Trae los tipos de emergencia
-      tiposEmergencia: {
-        include: {
-          tipoEmergencia: true // Ajusta este nombre según el modelo en Emer_tiene_TipoEmer
-        }
-      },
-      // Trae los vehículos participantes
-       vehiculos: {
-
-        include: {
-
-          vehiculo: {
-
-            include: {
-              ingreso: true,
-             
-            }
-          },
-          maquinista: {
-
-            include: {
-
-              voluntario: true
-
-            }
-
-          }
-        }
-      },
-      // Trae materiales, productos, informes y recepciones
-      materiales: true,
-      productos: true,
-      informes: true,
-       recepciones: {
-        include: {
-          voluntario: true // Esto trae los datos del Voluntario que recibió
-        }
-      },
-    },
-    where: {
-      estado: 'A' // Opcional: solo traer los activos
-    },
-    orderBy: {
-      id_emergencia: 'desc' // Opcional: los más recientes primero
-    }
-  });
-  }*/
-
+  
   listar() {
   return this.prisma.emergencia.findMany({
     where: {
@@ -180,7 +127,8 @@ export class EmergenciasService {
     data: {
       nombre: dto.nombre,
       codigo: dto.codigo,
-      id_modificacion:dto.id_modificacion
+      id_modificacion:dto.id_modificacion,
+      area: dto.area_emergencia
     },
   });
 }
@@ -200,6 +148,7 @@ async listarTiposEmergencia() {
     data: {
       nombre: dto.nombre,
       codigo: dto.codigo,
+      area: dto.area_emergencia,
       id_modificacion:dto.id_modificacion,
       estado:dto.estado
     },

@@ -61,26 +61,26 @@ export class PersonalController {
     return this.personalService.inactivo(dto);
   }
 
-  @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL','OPERACIONES')
+  //@UseGuards(AuthGuard, RolesGuard)
+    //  @Roles('PERSONAL','OPERACIONES')
   @Get("listar_rol")
   listarRol(){
     return this.personalService.listarRol();
   }
-  @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL','OPERACIONES')
+ // @UseGuards(AuthGuard, RolesGuard)
+  //    @Roles('PERSONAL','OPERACIONES')
    @Get('listar_cargo')
   listarCargo(){
     return this.personalService.listarCargo();
   }
-@UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL','OPERACIONES')
+//@UseGuards(AuthGuard, RolesGuard)
+  //    @Roles('PERSONAL','OPERACIONES')
   @Post('agregar_rol')
   agregarRol(@Body() dto: any){
     return this.personalService.agregarRol(dto);
   }
-  @UseGuards(AuthGuard, RolesGuard)
-      @Roles('PERSONAL','OPERACIONES')
+ // @UseGuards(AuthGuard, RolesGuard)
+  //    @Roles('PERSONAL','OPERACIONES')
  @Post('agregar_cargo')
   agregarCargo(@Body() dto: any){
     return this.personalService.agregarCargo(dto);

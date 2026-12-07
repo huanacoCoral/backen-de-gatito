@@ -17,6 +17,7 @@ export class CrearBitacoraEmergenciaDto {
  hora_ingreso_emergencia?: string;
  hora_salida_emergencia?: string;
   id_modificacion?: number;
+  fecha:string;
 }
 
 // 3. DTO para crear Bitácora de Vehículo
