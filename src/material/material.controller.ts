@@ -192,4 +192,12 @@ eliminarAsignacionMaterial(
     );
 
   }
+
+  ///cambios
+  @Post('listar-lote-material-por-lote')
+  listarLoteMaterialPorLote(@Body() body: { id_lote: number }) {
+    return this.materialService.listarLoteMaterialPorLote(Number(body.id_lote));
+  }
+  
+  
 }

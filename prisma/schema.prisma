@@ -342,6 +342,7 @@ model informeIngresoMaterial {
   loteMaterial    loteMaterial? @relation(fields: [id_loteMaterial], references: [id_loteMaterial])
 
   lotesContenedor lotMater_contiene_infIngMater[]
+  registrosMovimiento regisMate_tiene_loteMatel[]  
 }
 
 // tabla relacional emergencia - registroMaterial (uso en emergencia)
@@ -380,6 +381,8 @@ model lotMater_contiene_infIngMater {
 model regisMate_tiene_loteMatel {
   id_registroMaterial Int
   id_loteMaterial     Int
+  id_informeIngresoMaterial Int?     // Opcional por si algún movimiento es solo por lote general
+  tipoAccion                String? //salida, devolucion
   estado              String    @default("A")
   fecha_creacion DateTime @default(now())
   fecha_modificacion DateTime? @updatedAt
@@ -388,6 +391,7 @@ model regisMate_tiene_loteMatel {
   unidad   String?
   registroMaterial registroMaterial @relation(fields: [id_registroMaterial], references: [id_registroMaterial])
   loteMaterial     loteMaterial     @relation(fields: [id_loteMaterial], references: [id_loteMaterial])
+  informeIngresoMaterial informeIngresoMaterial? @relation(fields: [id_informeIngresoMaterial], references: [id_informeIngresoMaterial])
 
   @@id([id_registroMaterial, id_loteMaterial])
 }

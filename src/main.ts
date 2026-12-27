@@ -8,21 +8,21 @@ async function bootstrap() {
 
 
    // esto es para local host 
- /*app.enableCors({
+ app.enableCors({
     origin: 'http://localhost:4200',
     methods: 'GET,POST,PUT,DELETE,PATCH',
     credentials: true,
-  });*/
+  });
 
 
   /// para tenerloe en linea 
-    app.enableCors({
+ /*   app.enableCors({
     origin: [
       'https://bsbbumsa.vercel.app'
     ],
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
-  });
+  });*/
   await app.listen(process.env.PORT ?? 3000);
 
   //para ver los errores con exactitud

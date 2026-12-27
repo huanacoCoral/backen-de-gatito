@@ -985,6 +985,16 @@
     });
 
   }
+async listarLoteMaterialPorLote(id_lote: number) {
+    return this.prisma.informeIngresoMaterial.findMany({
+      where: {
+        id_loteMaterial: id_lote,
+      },
+      orderBy: {
+        id_informeIngresoMaterial: 'asc',
+      },
+    });
+  }
 
 
   }

@@ -83,25 +83,26 @@ eliminarLoteProducto(id: number, data: any) {
     },
   });
 }
-createIngresoProducto(data:CrearIngresoProductoDto) {
-  console.log(data,"---data----");
-  return this.prisma.informeIngresoProducto.create({
-    
-    
-    data: {
-      nombre: data.nombre,
-      cantidad: data.cantidad,
-      cantidadUnidad: data.cantidadUnidad,
-      unidadMedida: data.unidadMedida,
-      marca: data.marca,
-      estado: data.estado,
-      fechaCreacion: new Date(data.fechaCreacion),
-      fechaCaducidad: new Date(data.fechaCaducidad),
-      registroMantenimiento: data.registroMantenimiento,
-      fechaAdquisicion: new Date(data.fechaAdquisicion),
-      id_voluntario: data.id_voluntario,
-      id_loteProducto:data.id_loteProducto
-    }
+async createIngresoProducto(data: CrearIngresoProductoDto) {
+  console.log(data, "---data----");
+
+  const registros = Array.from({ length: data.cantidad }, () => ({
+    nombre: data.nombre,
+    cantidad: 1,
+    cantidadUnidad: data.cantidadUnidad,
+    unidadMedida: data.unidadMedida,
+    marca: data.marca,
+    estado: data.estado,
+    fechaCreacion: new Date(data.fechaCreacion),
+    fechaCaducidad: new Date(data.fechaCaducidad),
+    registroMantenimiento: data.registroMantenimiento,
+    fechaAdquisicion: new Date(data.fechaAdquisicion),
+    id_voluntario: data.id_voluntario,
+    id_loteProducto: data.id_loteProducto,
+  }));
+
+  return this.prisma.informeIngresoProducto.createMany({
+    data: registros,
   });
 }
 listarIngresosProducto() {
